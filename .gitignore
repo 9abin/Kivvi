@@ -1,0 +1,34 @@
+# 비밀 정보 (API 키, DB 암호)
+.env
+.env.*
+!.env.example
+
+.venv/
+__pycache__/
+.pytest_cache/
+
+# 실행하면 다시 만들어지는 결과
+/out/
+
+# 규정 원본은 올리지 않는다 (scripts/fetch_regs.py로 내려받는다). 내려받기 목록만 올린다
+data/regulations/*
+!data/regulations/다운로드목록.json
+
+# 평가 자료는 규정 문장이 들어 있어 올리지 않는다 (만드는 방법: eval/README.md)
+/eval/dev/
+/eval/test/
+
+# 원문 · 외부 자료 (재배포 권한 확인 전에는 올리지 않는다)
+*.hwp
+*.hwpx
+*.zip
+~$*
+info/
+
+# 데이터베이스 파일
+*.db
+*.sqlite
+*.sqlite3
+
+# 화면 글꼴 파일 (app/web/fonts/README.md)
+*.woff2

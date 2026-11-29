@@ -1,0 +1,23 @@
+# 검토 화면이 읽고 쓰는 DB (PostgreSQL + pgvector).
+#   docker compose up -d
+# 이 PC에서만 접속하도록 127.0.0.1에 연다. 다른 프로젝트의 5432와 겹치지 않게 5433을 쓴다.
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    container_name: kivvi-db
+    environment:
+      POSTGRES_USER: kivvi
+      POSTGRES_PASSWORD: kivvi
+      POSTGRES_DB: kivvi
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - kivvi-db-data:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kivvi -d kivvi"]
+      interval: 3s
+      retries: 20
+
+volumes:
+  kivvi-db-data:
